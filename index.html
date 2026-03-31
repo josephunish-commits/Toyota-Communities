@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCM × Toyota — 2026 Title Affinity by Persona</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060504;
+  --surface: #0F0D0A;
+  --surface2: #181410;
+  --border: #2A2010;
+  --gold: #C9A84C;
+  --gold-bright: #E2C06A;
+  --gold-dim: #5A3A10;
+  --text: #F5EDD8;
+  --text-muted: #9A7A40;
+  --text-dim: #4A3818;
+
+  --adv: #3B9EFF;
+  --soc: #C084FC;
+  --auto: #EB0A1E;
+  --young: #FB923C;
+  --savvy: #2DE0A7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Barlow',sans-serif;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  opacity:1;
+}
+
+/* ── HEADER ── */
+header{
+  padding:14px 28px;
+  background:linear-gradient(180deg,#1C1408 0%,#0F0D0A 100%);
+  border-bottom:1px solid var(--gold-dim);
+  box-shadow:0 1px 0 rgba(201,168,76,0.1), 0 8px 32px rgba(0,0,0,0.6);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;position:relative;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:16px}
+.ncm-mark{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:18px;letter-spacing:3px;
+  color:var(--gold-bright);border:1.5px solid var(--gold);
+  padding:2px 9px 1px;
+}
+.brand-x{color:var(--gold-dim);font-size:14px}
+.brand-sub{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:2.5px;
+  color:var(--text-muted);text-transform:uppercase;
+}
+.hdr-divider{width:1px;height:20px;background:var(--border);margin:0 6px}
+.hdr-title{
+  font-family:'Playfair Display',serif;
+  font-size:16px;color:var(--text);letter-spacing:0.3px;
+  font-style:italic;
+}
+.hdr-meta{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-muted);
+}
+
+/* ── PERSONA FILTERS ── */
+.persona-bar{
+  display:flex;gap:0;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  flex-shrink:0;padding:0 28px;
+  position:relative;z-index:9;
+}
+.p-btn{
+  display:flex;align-items:center;gap:9px;
+  padding:12px 20px;
+  cursor:pointer;border:none;
+  background:transparent;
+  color:var(--text-muted);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:2px solid transparent;
+  transition:all .2s;
+  position:relative;top:1px;
+}
+.p-btn:hover{color:var(--text)}
+.p-btn.active{color:var(--text);border-bottom-color:var(--p-color)}
+.p-dot{width:9px;height:9px;border-radius:50%;background:var(--p-color);flex-shrink:0;opacity:.5;transition:opacity .2s}
+.p-btn.active .p-dot,.p-btn:hover .p-dot{opacity:1}
+.p-count{
+  font-size:10px;background:rgba(255,255,255,0.06);
+  padding:1px 6px;border-radius:10px;color:var(--text-dim);
+  font-weight:400;letter-spacing:0;
+}
+.p-btn.active .p-count{background:rgba(255,255,255,0.1);color:var(--text-muted)}
+.p-btn-all{
+  padding:12px 20px;cursor:pointer;border:none;
+  background:transparent;color:var(--text-muted);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:2px solid transparent;
+  transition:all .2s;position:relative;top:1px;
+}
+.p-btn-all:hover,.p-btn-all.active{color:var(--gold-bright);border-bottom-color:var(--gold)}
+
+/* ── MAIN BODY ── */
+.main{flex:1;display:grid;grid-template-columns:1fr 280px;gap:0;overflow:hidden}
+
+/* ── CHART AREA ── */
+.chart-wrap{
+  padding:20px 24px 16px 24px;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  border-right:1px solid var(--border);
+}
+.chart-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:4px;
+}
+.chart-title{
+  font-family:'Playfair Display',serif;
+  font-size:20px;color:var(--text);margin-bottom:4px;
+}
+.chart-sub{font-size:12px;color:var(--text-muted);margin-bottom:16px;font-weight:300}
+
+#bubble-canvas{
+  width:100%;flex:1;cursor:crosshair;display:block;
+}
+
+/* Y-axis label */
+.y-label{
+  position:absolute;left:6px;top:50%;
+  transform:translateY(-50%) rotate(-90deg);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-dim);white-space:nowrap;
+  pointer-events:none;
+}
+
+/* ── RIGHT PANEL ── */
+.panel-right{
+  display:flex;flex-direction:column;
+  overflow:hidden;background:var(--surface);
+}
+.panel-section{
+  padding:18px 18px 14px;
+  border-bottom:1px solid var(--border);
+}
+.panel-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;font-weight:600;
+}
+.film-list{overflow-y:auto;flex:1;padding:0 18px}
+.film-card{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;transition:all .15s;
+}
+.film-card:last-child{border-bottom:none}
+.film-card:hover{opacity:.8}
+.fc-rank{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;color:var(--text-dim);letter-spacing:1px;
+  margin-bottom:3px;
+}
+.fc-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:15px;font-weight:600;color:var(--text);
+  line-height:1.2;margin-bottom:5px;
+}
+.fc-meta{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;
+}
+.fc-score{
+  font-weight:700;font-size:17px;
+  font-family:'Barlow Condensed',sans-serif;
+}
+.fc-ow{color:var(--text-dim)}
+.fc-bar-wrap{margin-top:5px}
+.fc-bar-track{height:3px;background:var(--border);border-radius:2px}
+.fc-bar-fill{height:3px;border-radius:2px;transition:width .6s ease}
+.fc-date{color:var(--text-dim);margin-left:auto}
+
+/* ── LEGEND ── */
+.legend-row{
+  display:flex;align-items:center;gap:8px;
+  padding:3px 0;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--text-muted);
+}
+.lg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.lg-sq{font-size:10px;color:var(--text-dim);margin-left:auto}
+
+/* ── TOOLTIP ── */
+#tooltip{
+  position:fixed;z-index:500;
+  background:rgba(6,5,4,0.97);
+  border:1px solid var(--gold);
+  padding:14px 16px;
+  pointer-events:none;
+  display:none;
+  min-width:230px;max-width:270px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.7);
+}
+.tt-title{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:700;color:var(--text);
+  margin-bottom:10px;line-height:1.3;
+}
+.tt-date{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.tt-ow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;color:var(--text-muted);
+  margin-bottom:12px;
+}
+.tt-ow strong{color:var(--text);font-size:15px}
+.tt-divider{height:1px;background:var(--border);margin:8px 0}
+.tt-scores{display:flex;flex-direction:column;gap:5px}
+.tt-row{display:flex;align-items:center;gap:8px}
+.tt-persona{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;
+  color:var(--text-muted);width:130px;flex-shrink:0;
+}
+.tt-bar-track{flex:1;height:4px;background:var(--border);border-radius:2px}
+.tt-bar-fill{height:4px;border-radius:2px}
+.tt-score-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:600;width:30px;text-align:right;
+  flex-shrink:0;
+}
+
+/* ── SCROLL HINT ── */
+.film-list::-webkit-scrollbar{width:3px}
+.film-list::-webkit-scrollbar-track{background:transparent}
+.film-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MONTH STRIP ── */
+.month-strip{
+  display:flex;gap:0;padding:0;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-dim);
+  pointer-events:none;
+}
+.month-label{flex:1;text-align:center;padding:4px 0 0}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.persona-bar,.chart-wrap,.panel-right{animation:fadeIn .5s ease both}
+.chart-wrap{animation-delay:.05s}
+.panel-right{animation-delay:.1s}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="ncm-mark">NCM</span>
+    <span class="brand-x">×</span>
+    <span class="brand-sub">Toyota</span>
+    <span class="hdr-divider"></span>
+    <span class="hdr-title">2026 Title Affinity by Buyer Persona</span>
+  </div>
+  <span class="hdr-meta">Helixa Affinity Data · 53 Upcoming Titles</span>
+</header>
+
+<div class="persona-bar">
+  <button class="p-btn-all active" id="btn-all" onclick="setPersona(null)">All Personas</button>
+  <button class="p-btn active" id="btn-Adventure Seekers" style="--p-color:var(--adv)" onclick="setPersona('Adventure Seekers')">
+    <div class="p-dot"></div>Adventure Seekers<span class="p-count" id="cnt-adv"></span>
+  </button>
+  <button class="p-btn" id="btn-Social Ringleaders" style="--p-color:var(--soc)" onclick="setPersona('Social Ringleaders')">
+    <div class="p-dot"></div>Social Ringleaders<span class="p-count" id="cnt-soc"></span>
+  </button>
+  <button class="p-btn" id="btn-Auto Addicts" style="--p-color:var(--auto)" onclick="setPersona('Auto Addicts')">
+    <div class="p-dot"></div>Auto Addicts<span class="p-count" id="cnt-auto"></span>
+  </button>
+  <button class="p-btn" id="btn-Young and Ambitious" style="--p-color:var(--young)" onclick="setPersona('Young and Ambitious')">
+    <div class="p-dot"></div>Young &amp; Ambitious<span class="p-count" id="cnt-young"></span>
+  </button>
+  <button class="p-btn" id="btn-State of the Art Savvies" style="--p-color:var(--savvy)" onclick="setPersona('State of the Art Savvies')">
+    <div class="p-dot"></div>Art Savvies<span class="p-count" id="cnt-savvy"></span>
+  </button>
+</div>
+
+<div class="main">
+  <div class="chart-wrap">
+    <div class="chart-eyebrow">Persona Affinity Index vs. Box Office Opportunity</div>
+    <div class="chart-title" id="chart-title">All Toyota Personas · 2026 Release Calendar</div>
+    <div class="chart-sub" id="chart-sub">Bubble size = projected opening weekend · Color = dominant persona · Y-axis = affinity score</div>
+    <canvas id="bubble-canvas"></canvas>
+    <div class="y-label">Affinity Score →</div>
+  </div>
+
+  <div class="panel-right">
+    <div class="panel-section">
+      <div class="panel-label" id="panel-label">Top Films by Persona Match</div>
+      <div id="legend-area">
+        <div class="legend-row"><div class="lg-dot" style="background:var(--adv)"></div>Adventure Seekers<span class="lg-sq">avg 3.0</span></div>
+        <div class="legend-row"><div class="lg-dot" style="background:var(--soc)"></div>Social Ringleaders<span class="lg-sq">avg 3.3</span></div>
+        <div class="legend-row"><div class="lg-dot" style="background:var(--auto)"></div>Auto Addicts<span class="lg-sq">avg 2.8</span></div>
+        <div class="legend-row"><div class="lg-dot" style="background:var(--young)"></div>Young &amp; Ambitious<span class="lg-sq">avg 3.6</span></div>
+        <div class="legend-row"><div class="lg-dot" style="background:var(--savvy)"></div>Art Savvies<span class="lg-sq">avg 3.6</span></div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div class="legend-row" style="gap:10px">
+            <svg width="24" height="14" style="flex-shrink:0"><circle cx="5" cy="7" r="4" fill="rgba(255,255,255,0.2)"/><circle cx="14" cy="7" r="6" fill="rgba(255,255,255,0.2)"/></svg>
+            <span style="font-family:'Barlow Condensed';font-size:11px;color:var(--text-dim)">Bubble size = opening weekend $</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-label" style="padding:14px 18px 0;flex-shrink:0" id="top-label">Click a persona to see top titles</div>
+    <div class="film-list" id="film-list"></div>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+const PERSONAS = ['Adventure Seekers','Social Ringleaders','Auto Addicts','Young and Ambitious','State of the Art Savvies'];
+const P_COLORS = {
+  'Adventure Seekers':'#3B9EFF',
+  'Social Ringleaders':'#C084FC',
+  'Auto Addicts':'#EB0A1E',
+  'Young and Ambitious':'#FB923C',
+  'State of the Art Savvies':'#2DE0A7'
+};
+const P_SHORT = {
+  'Adventure Seekers':'Adv. Seekers',
+  'Social Ringleaders':'Social Ring.',
+  'Auto Addicts':'Auto Addicts',
+  'Young and Ambitious':'Young & Amb.',
+  'State of the Art Savvies':'Art Savvies'
+};
+
+const MONTHS = ['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH_NUMS = {Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+
+const FILMS = [{"title":"Hoppers","date":"2026-03-06","month":"Mar 2026","ow":40174619,"scores":{"Adventure Seekers":3.284749,"Social Ringleaders":4.067546,"Auto Addicts":2.893363,"Young and Ambitious":4.265603,"State of the Art Savvies":3.673913},"top":"Young and Ambitious","top_score":4.27,"avg":3.64},{"title":"The Bride!","date":"2026-03-06","month":"Mar 2026","ow":16777582,"scores":{"Adventure Seekers":2.386321,"Social Ringleaders":2.355289,"Auto Addicts":1.892609,"Young and Ambitious":1.591251,"State of the Art Savvies":5.435774},"top":"State of the Art Savvies","top_score":5.44,"avg":2.73},{"title":"Reminders of Him","date":"2026-03-13","month":"Mar 2026","ow":18409663,"scores":{"Adventure Seekers":0.872,"Social Ringleaders":2.250292,"Auto Addicts":0.872577,"Young and Ambitious":3.044217,"State of the Art Savvies":4.984706},"top":"State of the Art Savvies","top_score":4.98,"avg":2.4},{"title":"Undertone","date":"2026-03-13","month":"Mar 2026","ow":8349805,"scores":{"Adventure Seekers":3.183023,"Social Ringleaders":4.269226,"Auto Addicts":2.827069,"Young and Ambitious":3.922173,"State of the Art Savvies":3.776071},"top":"Social Ringleaders","top_score":4.27,"avg":3.6},{"title":"Ready or Not: Here I Come","date":"2026-03-20","month":"Mar 2026","ow":11059572,"scores":{"Adventure Seekers":2.876392,"Social Ringleaders":5.745004,"Auto Addicts":2.08667,"Young and Ambitious":4.32608,"State of the Art Savvies":4.273686},"top":"Social Ringleaders","top_score":5.75,"avg":3.86},{"title":"Project Hail Mary","date":"2026-03-20","month":"Mar 2026","ow":58228282,"scores":{"Adventure Seekers":1.597506,"Social Ringleaders":2.070357,"Auto Addicts":4.523847,"Young and Ambitious":3.891071,"State of the Art Savvies":3.857358},"top":"Auto Addicts","top_score":4.52,"avg":3.19},{"title":"The Drama","date":"2026-04-03","month":"Apr 2026","ow":15135310,"scores":{"Adventure Seekers":2.17,"Social Ringleaders":4.796418,"Auto Addicts":1.573976,"Young and Ambitious":4.631191,"State of the Art Savvies":4.699805},"top":"Social Ringleaders","top_score":4.8,"avg":3.57},{"title":"Super Mario Galaxy","date":"2026-04-03","month":"Apr 2026","ow":210273900,"scores":{"Adventure Seekers":3.405544,"Social Ringleaders":6.157629,"Auto Addicts":6.642642,"Young and Ambitious":3.777635,"State of the Art Savvies":3.025818},"top":"Auto Addicts","top_score":6.64,"avg":4.6},{"title":"You, Me, & Tuscany","date":"2026-04-10","month":"Apr 2026","ow":10318487,"scores":{"Adventure Seekers":1.683278,"Social Ringleaders":2.553528,"Auto Addicts":0.779064,"Young and Ambitious":2.118853,"State of the Art Savvies":3.449764},"top":"State of the Art Savvies","top_score":3.45,"avg":2.12},{"title":"Lee Cronin's the Mummy","date":"2026-04-17","month":"Apr 2026","ow":23427897,"scores":{"Adventure Seekers":5.165056,"Social Ringleaders":1.246265,"Auto Addicts":3.952839,"Young and Ambitious":0.90958,"State of the Art Savvies":4.561282},"top":"Adventure Seekers","top_score":5.17,"avg":3.17},{"title":"Michael","date":"2026-04-24","month":"Apr 2026","ow":69246240,"scores":{"Adventure Seekers":1.829194,"Social Ringleaders":2.92012,"Auto Addicts":2.813707,"Young and Ambitious":1.8211471,"State of the Art Savvies":3.322358},"top":"State of the Art Savvies","top_score":3.32,"avg":2.54},{"title":"The Devil Wears Prada 2","date":"2026-05-01","month":"May 2026","ow":53566576,"scores":{"Adventure Seekers":1.253862,"Social Ringleaders":2.901944,"Auto Addicts":1.625743,"Young and Ambitious":5.414332,"State of the Art Savvies":4.79674},"top":"Young and Ambitious","top_score":5.41,"avg":3.2},{"title":"Animal Farm","date":"2026-05-01","month":"May 2026","ow":17438707,"scores":{"Adventure Seekers":2.224749,"Social Ringleaders":3.167546,"Auto Addicts":1.533363,"Young and Ambitious":3.725603,"State of the Art Savvies":2.5373913},"top":"Young and Ambitious","top_score":3.73,"avg":2.64},{"title":"The Sheep Detectives","date":"2026-05-08","month":"May 2026","ow":12739255,"scores":{"Adventure Seekers":1.129,"Social Ringleaders":4.067546,"Auto Addicts":2.893363,"Young and Ambitious":4.265603,"State of the Art Savvies":3.673913},"top":"Young and Ambitious","top_score":4.27,"avg":3.21},{"title":"Mortal Kombat 2","date":"2026-05-08","month":"May 2026","ow":35462570,"scores":{"Adventure Seekers":2.510492,"Social Ringleaders":4.989032,"Auto Addicts":4.278213,"Young and Ambitious":5.194154,"State of the Art Savvies":1.210522},"top":"Young and Ambitious","top_score":5.19,"avg":3.64},{"title":"Obsession","date":"2026-05-15","month":"May 2026","ow":11783219,"scores":{"Adventure Seekers":1.353898,"Social Ringleaders":2.796418,"Auto Addicts":1.573976,"Young and Ambitious":2.631191,"State of the Art Savvies":1.999805},"top":"Social Ringleaders","top_score":2.8,"avg":2.07},{"title":"I Love Boosters","date":"2026-05-22","month":"May 2026","ow":8635297,"scores":{"Adventure Seekers":2.453862,"Social Ringleaders":2.821944,"Auto Addicts":1.325743,"Young and Ambitious":4.2342,"State of the Art Savvies":4.99674},"top":"State of the Art Savvies","top_score":5.0,"avg":3.17},{"title":"The Mandalorian & Grogu","date":"2026-05-22","month":"May 2026","ow":110613884,"scores":{"Adventure Seekers":4.302467,"Social Ringleaders":4.18632,"Auto Addicts":3.679905,"Young and Ambitious":3.938909,"State of the Art Savvies":3.214706},"top":"Adventure Seekers","top_score":4.3,"avg":3.86},{"title":"Animal Friends","date":"2026-06-05","month":"Jun 2026","ow":28375537,"scores":{"Adventure Seekers":2.829194,"Social Ringleaders":2.12012,"Auto Addicts":2.813707,"Young and Ambitious":3.01471,"State of the Art Savvies":3.322358},"top":"State of the Art Savvies","top_score":3.32,"avg":2.82},{"title":"Masters of the Universe","date":"2026-06-05","month":"Jun 2026","ow":33859101,"scores":{"Adventure Seekers":2.777887,"Social Ringleaders":2.045181,"Auto Addicts":2.547588,"Young and Ambitious":3.533118,"State of the Art Savvies":1.583905},"top":"Young and Ambitious","top_score":3.53,"avg":2.5},{"title":"Scary Movie 6","date":"2026-06-12","month":"Jun 2026","ow":30658294,"scores":{"Adventure Seekers":2.876392,"Social Ringleaders":5.745004,"Auto Addicts":2.08667,"Young and Ambitious":4.32608,"State of the Art Savvies":4.273686},"top":"Social Ringleaders","top_score":5.75,"avg":3.86},{"title":"Disclosure Day","date":"2026-06-12","month":"Jun 2026","ow":49191130,"scores":{"Adventure Seekers":2.987362,"Social Ringleaders":2.939854,"Auto Addicts":4.005712,"Young and Ambitious":3.312132,"State of the Art Savvies":3.14092},"top":"Auto Addicts","top_score":4.01,"avg":3.28},{"title":"Toy Story 5","date":"2026-06-19","month":"Jun 2026","ow":138917392,"scores":{"Adventure Seekers":6.235181,"Social Ringleaders":7.260314,"Auto Addicts":4.256521,"Young and Ambitious":6.978497,"State of the Art Savvies":5.179236},"top":"Social Ringleaders","top_score":7.26,"avg":5.98},{"title":"Supergirl","date":"2026-06-26","month":"Jun 2026","ow":58912424,"scores":{"Adventure Seekers":3.954678,"Social Ringleaders":4.798794,"Auto Addicts":4.413278,"Young and Ambitious":4.345249,"State of the Art Savvies":3.515812},"top":"Social Ringleaders","top_score":4.8,"avg":4.21},{"title":"Minions & Monsters","date":"2026-07-01","month":"Jul 2026","ow":121209920,"scores":{"Adventure Seekers":4.420009,"Social Ringleaders":4.549042,"Auto Addicts":3.894632,"Young and Ambitious":2.938093,"State of the Art Savvies":3.72334},"top":"Social Ringleaders","top_score":4.55,"avg":3.91},{"title":"Moana","date":"2026-07-10","month":"Jul 2026","ow":90607458,"scores":{"Adventure Seekers":2.777305,"Social Ringleaders":3.399705,"Auto Addicts":1.925674,"Young and Ambitious":5.419696,"State of the Art Savvies":7.621484},"top":"State of the Art Savvies","top_score":7.62,"avg":4.23},{"title":"The Odyssey","date":"2026-07-17","month":"Jul 2026","ow":97641004,"scores":{"Adventure Seekers":6.565483,"Social Ringleaders":4.432692,"Auto Addicts":4.269982,"Young and Ambitious":4.205793,"State of the Art Savvies":7.780678},"top":"State of the Art Savvies","top_score":7.78,"avg":5.45},{"title":"Evil Dead: Burn","date":"2026-07-24","month":"Jul 2026","ow":25343578,"scores":{"Adventure Seekers":1.53601,"Social Ringleaders":3.195604,"Auto Addicts":2.08432,"Young and Ambitious":2.263359,"State of the Art Savvies":2.410926},"top":"Social Ringleaders","top_score":3.2,"avg":2.3},{"title":"Spider-Man: Brand New Day","date":"2026-07-31","month":"Jul 2026","ow":154029644,"scores":{"Adventure Seekers":3.207708,"Social Ringleaders":5.399562,"Auto Addicts":3.558331,"Young and Ambitious":5.951633,"State of the Art Savvies":3.065498},"top":"Young and Ambitious","top_score":5.95,"avg":4.24},{"title":"Super Troopers 3","date":"2026-08-07","month":"Aug 2026","ow":11470152,"scores":{"Adventure Seekers":2.829194,"Social Ringleaders":0.92012,"Auto Addicts":2.813707,"Young and Ambitious":1.023,"State of the Art Savvies":3.322358},"top":"State of the Art Savvies","top_score":3.32,"avg":2.18},{"title":"PAW Patrol: The Dino Movie","date":"2026-08-14","month":"Aug 2026","ow":20407422,"scores":{"Adventure Seekers":5.130311,"Social Ringleaders":2.604296,"Auto Addicts":3.644428,"Young and Ambitious":1.298024,"State of the Art Savvies":3.360846},"top":"Adventure Seekers","top_score":5.13,"avg":3.21},{"title":"Flowervale Street","date":"2026-08-14","month":"Aug 2026","ow":14041474,"scores":{"Adventure Seekers":2.987362,"Social Ringleaders":2.389854,"Auto Addicts":3.005712,"Young and Ambitious":1.412132,"State of the Art Savvies":3.11092},"top":"State of the Art Savvies","top_score":3.11,"avg":2.58},{"title":"Thread: an Insidious Tale","date":"2026-08-21","month":"Aug 2026","ow":22682400,"scores":{"Adventure Seekers":2.339614,"Social Ringleaders":0.937849,"Auto Addicts":3.294459,"Young and Ambitious":6.126623,"State of the Art Savvies":2.210311},"top":"Young and Ambitious","top_score":6.13,"avg":2.98},{"title":"Coyote vs. Acme","date":"2026-08-28","month":"Aug 2026","ow":21899907,"scores":{"Adventure Seekers":3.164749,"Social Ringleaders":0.947546,"Auto Addicts":1.773363,"Young and Ambitious":4.1456029999999995,"State of the Art Savvies":3.553913},"top":"Young and Ambitious","top_score":4.15,"avg":2.72},{"title":"Cliffhanger","date":"2026-08-28","month":"Aug 2026","ow":8708712,"scores":{"Adventure Seekers":3.12367,"Social Ringleaders":0.834,"Auto Addicts":4.121942,"Young and Ambitious":1.39165,"State of the Art Savvies":3.157634},"top":"Auto Addicts","top_score":4.12,"avg":2.53},{"title":"The Dog Stars","date":"2026-08-28","month":"Aug 2026","ow":21192850,"scores":{"Adventure Seekers":3.385801,"Social Ringleaders":2.189665,"Auto Addicts":2.829701,"Young and Ambitious":1.088987,"State of the Art Savvies":2.194536},"top":"Adventure Seekers","top_score":3.39,"avg":2.34},{"title":"Practical Magic 2","date":"2026-09-11","month":"Sep 2026","ow":18105740,"scores":{"Adventure Seekers":0.9450673,"Social Ringleaders":1.659808,"Auto Addicts":0.782,"Young and Ambitious":1.2112,"State of the Art Savvies":2.281255},"top":"State of the Art Savvies","top_score":2.28,"avg":1.38},{"title":"Resident Evil","date":"2026-09-18","month":"Sep 2026","ow":25835573,"scores":{"Adventure Seekers":5.273081,"Social Ringleaders":4.342287,"Auto Addicts":2.173835,"Young and Ambitious":7.494757,"State of the Art Savvies":5.901837},"top":"Young and Ambitious","top_score":7.49,"avg":5.04},{"title":"Forgotten Island","date":"2026-09-25","month":"Sep 2026","ow":38755975,"scores":{"Adventure Seekers":3.183023,"Social Ringleaders":4.269226,"Auto Addicts":2.927069,"Young and Ambitious":3.922173,"State of the Art Savvies":3.776071},"top":"Social Ringleaders","top_score":4.27,"avg":3.62},{"title":"Digger","date":"2026-10-02","month":"Oct 2026","ow":22530488,"scores":{"Adventure Seekers":3.057414,"Social Ringleaders":2.098903,"Auto Addicts":2.736243,"Young and Ambitious":2.41531,"State of the Art Savvies":2.442964},"top":"Adventure Seekers","top_score":3.06,"avg":2.55},{"title":"The Social Reckoning","date":"2026-10-09","month":"Oct 2026","ow":23420936,"scores":{"Adventure Seekers":3.051162,"Social Ringleaders":2.050377,"Auto Addicts":4.047206,"Young and Ambitious":4.052509,"State of the Art Savvies":5.951309},"top":"State of the Art Savvies","top_score":5.95,"avg":3.83},{"title":"Street Fighter","date":"2026-10-16","month":"Oct 2026","ow":19590512,"scores":{"Adventure Seekers":2.1628,"Social Ringleaders":4.54714,"Auto Addicts":3.404734,"Young and Ambitious":4.130281,"State of the Art Savvies":2.443224},"top":"Social Ringleaders","top_score":4.55,"avg":3.34},{"title":"Clayface","date":"2026-10-23","month":"Oct 2026","ow":42615296,"scores":{"Adventure Seekers":4.025983,"Social Ringleaders":5.440382,"Auto Addicts":4.15477,"Young and Ambitious":4.18352,"State of the Art Savvies":3.480443},"top":"Social Ringleaders","top_score":5.44,"avg":4.26},{"title":"Dr. Seuss' The Cat in the Hat","date":"2026-11-06","month":"Nov 2026","ow":58163604,"scores":{"Adventure Seekers":2.270841,"Social Ringleaders":1.287733,"Auto Addicts":0.858644,"Young and Ambitious":4.482465,"State of the Art Savvies":1.627602},"top":"Young and Ambitious","top_score":4.48,"avg":2.11},{"title":"The Hunger Games: Sunrise on the Reaping","date":"2026-11-20","month":"Nov 2026","ow":54313497,"scores":{"Adventure Seekers":4.949901,"Social Ringleaders":3.596681,"Auto Addicts":1.502722,"Young and Ambitious":7.468009,"State of the Art Savvies":3.391626},"top":"Young and Ambitious","top_score":7.47,"avg":4.18},{"title":"Hexed","date":"2026-11-25","month":"Nov 2026","ow":72965396,"scores":{"Adventure Seekers":3.137088,"Social Ringleaders":3.548229,"Auto Addicts":2.982777,"Young and Ambitious":3.328169,"State of the Art Savvies":3.701483},"top":"State of the Art Savvies","top_score":3.7,"avg":3.34},{"title":"Focker-in-Law","date":"2026-11-25","month":"Nov 2026","ow":54729262,"scores":{"Adventure Seekers":1.680428,"Social Ringleaders":2.063836,"Auto Addicts":1.512424,"Young and Ambitious":2.35605,"State of the Art Savvies":1.839972},"top":"Young and Ambitious","top_score":2.36,"avg":1.89},{"title":"Violent Night 2","date":"2026-12-04","month":"Dec 2026","ow":12950736,"scores":{"Adventure Seekers":2.728083,"Social Ringleaders":1.451878,"Auto Addicts":1.578909,"Young and Ambitious":0.853633,"State of the Art Savvies":2.361314},"top":"Adventure Seekers","top_score":2.73,"avg":1.79},{"title":"Jumanji 3","date":"2026-12-11","month":"Dec 2026","ow":56899871,"scores":{"Adventure Seekers":3.118257,"Social Ringleaders":3.362403,"Auto Addicts":3.537032,"Young and Ambitious":6.916278,"State of the Art Savvies":2.748475},"top":"Young and Ambitious","top_score":6.92,"avg":3.94},{"title":"Dune: Messiah","date":"2026-12-18","month":"Dec 2026","ow":173825184,"scores":{"Adventure Seekers":2.627723,"Social Ringleaders":3.987419,"Auto Addicts":5.255519,"Young and Ambitious":4.174278,"State of the Art Savvies":5.051732},"top":"Auto Addicts","top_score":5.26,"avg":4.22},{"title":"Avengers Doomsday","date":"2026-12-18","month":"Dec 2026","ow":59185421,"scores":{"Adventure Seekers":3.228041,"Social Ringleaders":2.358774,"Auto Addicts":3.116586,"Young and Ambitious":3.789912,"State of the Art Savvies":3.157152},"top":"Young and Ambitious","top_score":3.79,"avg":3.13},{"title":"Angry Birds 3","date":"2026-12-23","month":"Dec 2026","ow":22418296,"scores":{"Adventure Seekers":3.044749,"Social Ringleaders":3.947546,"Auto Addicts":2.773363,"Young and Ambitious":4.1456029999999995,"State of the Art Savvies":3.553913},"top":"Young and Ambitious","top_score":4.15,"avg":3.49},{"title":"Werewulf","date":"2026-12-25","month":"Dec 2026","ow":20837607,"scores":{"Adventure Seekers":3.805725,"Social Ringleaders":2.178333,"Auto Addicts":1.260779,"Young and Ambitious":2.193267,"State of the Art Savvies":5.27611},"top":"State of the Art Savvies","top_score":5.28,"avg":2.94}];
+
+// State
+let activePersona = null;
+let hoveredFilm = null;
+
+// Date range
+const startDate = new Date('2026-03-01');
+const endDate   = new Date('2027-01-01');
+const totalMs   = endDate - startDate;
+
+function dateToX(dateStr, W, PAD_L, PAD_R) {
+  const d = new Date(dateStr);
+  return PAD_L + ((d - startDate) / totalMs) * (W - PAD_L - PAD_R);
+}
+function scoreToY(score, H, PAD_T, PAD_B) {
+  const minS = 0, maxS = 8.5;
+  return PAD_T + (1 - (score - minS)/(maxS - minS)) * (H - PAD_T - PAD_B);
+}
+function owToR(ow) {
+  const min=5e6, max=215e6;
+  return 5 + Math.sqrt((ow - min)/(max - min)) * 24;
+}
+function hexToRgb(hex){ const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return `${r},${g},${b}`; }
+
+// Count top films per persona
+function countPerPersona(p) {
+  return FILMS.filter(f => f.top === p).length;
+}
+document.getElementById('cnt-adv').textContent = countPerPersona('Adventure Seekers');
+document.getElementById('cnt-soc').textContent = countPerPersona('Social Ringleaders');
+document.getElementById('cnt-auto').textContent = countPerPersona('Auto Addicts');
+document.getElementById('cnt-young').textContent = countPerPersona('Young and Ambitious');
+document.getElementById('cnt-savvy').textContent = countPerPersona('State of the Art Savvies');
+
+// Canvas setup
+const canvas = document.getElementById('bubble-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+const PAD_L=46, PAD_R=24, PAD_T=16, PAD_B=48;
+
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const canvasH = rect.height - 100;
+  W = rect.width - 4;
+  H = Math.max(280, canvasH);
+  canvas.width = W * devicePixelRatio;
+  canvas.height = H * devicePixelRatio;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  draw();
+}
+
+function getScore(film) {
+  return activePersona ? film.scores[activePersona] : film.top_score;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#060504';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  const gridScores = [2, 3, 4, 5, 6, 7, 8];
+  ctx.setLineDash([3, 5]);
+  gridScores.forEach(s => {
+    const y = scoreToY(s, H, PAD_T, PAD_B);
+    ctx.strokeStyle = s === 4 ? '#2A2010' : '#1A1408';
+    ctx.lineWidth = s === 4 ? 1 : 0.5;
+    ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(W - PAD_R, y); ctx.stroke();
+    ctx.fillStyle = '#4A3818';
+    ctx.font = `10px 'Barlow Condensed', sans-serif`;
+    ctx.fillText(s.toFixed(0), 6, y + 4);
+  });
+  ctx.setLineDash([]);
+
+  // "High affinity" zone shading above 5
+  const y5 = scoreToY(5, H, PAD_T, PAD_B);
+  const yTop = scoreToY(8.5, H, PAD_T, PAD_B);
+  const grad = ctx.createLinearGradient(0, yTop, 0, y5);
+  grad.addColorStop(0, 'rgba(201,168,76,0.06)');
+  grad.addColorStop(1, 'rgba(201,168,76,0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(PAD_L, yTop, W - PAD_L - PAD_R, y5 - yTop);
+
+  // "Sweet spot" label
+  ctx.fillStyle = 'rgba(201,168,76,0.25)';
+  ctx.font = `bold 9px 'Barlow Condensed', sans-serif`;
+  ctx.letterSpacing = '2px';
+  ctx.fillText('HIGH AFFINITY ZONE', PAD_L + 6, yTop + 14);
+
+  // Month columns
+  ctx.font = `10px 'Barlow Condensed', sans-serif`;
+  MONTHS.forEach((m, i) => {
+    const mDate = new Date(`2026-${String(MONTH_NUMS[m]).padStart(2,'0')}-01`);
+    const x = PAD_L + ((mDate - startDate) / totalMs) * (W - PAD_L - PAD_R);
+    ctx.strokeStyle = '#1A1408';
+    ctx.lineWidth = 0.5;
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x, PAD_T); ctx.lineTo(x, H - PAD_B + 6); ctx.stroke();
+    ctx.fillStyle = '#4A3818';
+    ctx.fillText(m, x + 3, H - PAD_B + 18);
+  });
+
+  // X-axis line
+  ctx.strokeStyle = '#2A2010';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD_L, H - PAD_B); ctx.lineTo(W - PAD_R, H - PAD_B); ctx.stroke();
+
+  // Collect bubbles for layering
+  const bubbles = FILMS.map(f => {
+    const score = getScore(f);
+    const x = dateToX(f.date, W, PAD_L, PAD_R);
+    const y = scoreToY(score, H, PAD_T, PAD_B);
+    const r = owToR(f.ow);
+    const col = P_COLORS[f.top];
+    const isActive = !activePersona || f.top === activePersona;
+    const isHovered = hoveredFilm && hoveredFilm.title === f.title;
+    return { f, x, y, r, col, score, isActive, isHovered };
+  });
+
+  // Draw dim bubbles first
+  bubbles.filter(b => !b.isActive && !b.isHovered).forEach(b => {
+    ctx.globalAlpha = 0.12;
+    ctx.fillStyle = b.col;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  // Draw active bubbles
+  bubbles.filter(b => b.isActive && !b.isHovered).forEach(b => {
+    const rgb = hexToRgb(b.col);
+    // Glow
+    if (b.score >= 5) {
+      const grd = ctx.createRadialGradient(b.x, b.y, b.r*0.3, b.x, b.y, b.r*2.2);
+      grd.addColorStop(0, `rgba(${rgb},0.18)`);
+      grd.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r*2.2, 0, Math.PI*2); ctx.fill();
+    }
+    // Bubble
+    const bGrd = ctx.createRadialGradient(b.x - b.r*0.25, b.y - b.r*0.25, 0, b.x, b.y, b.r);
+    bGrd.addColorStop(0, `rgba(${rgb},0.85)`);
+    bGrd.addColorStop(1, `rgba(${rgb},0.55)`);
+    ctx.fillStyle = bGrd;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = `rgba(${rgb},0.4)`;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    // Label large bubbles
+    if (b.r >= 12 || b.score >= 6) {
+      ctx.fillStyle = b.r >= 14 ? '#fff' : `rgba(${rgb},1)`;
+      ctx.font = `${b.r >= 14 ? 'bold ' : ''}${Math.min(11, b.r * 0.7)}px 'Barlow Condensed', sans-serif`;
+      ctx.textAlign = 'center';
+      const label = b.f.title.length > 16 ? b.f.title.slice(0,15)+'…' : b.f.title;
+      if (b.r >= 14) {
+        ctx.fillText(label, b.x, b.y + 3);
+      } else {
+        ctx.fillText(label, b.x, b.y - b.r - 4);
+      }
+      ctx.textAlign = 'left';
+    }
+  });
+
+  // Draw hovered bubble on top
+  bubbles.filter(b => b.isHovered).forEach(b => {
+    const rgb = hexToRgb(b.col);
+    const grd = ctx.createRadialGradient(b.x, b.y, b.r*0.3, b.x, b.y, b.r*2.8);
+    grd.addColorStop(0, `rgba(${rgb},0.25)`);
+    grd.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r*2.8, 0, Math.PI*2); ctx.fill();
+
+    const bGrd = ctx.createRadialGradient(b.x - b.r*0.2, b.y - b.r*0.2, 0, b.x, b.y, b.r);
+    bGrd.addColorStop(0, `rgba(${rgb},1)`);
+    bGrd.addColorStop(1, `rgba(${rgb},0.75)`);
+    ctx.fillStyle = bGrd;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 2, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.min(12, (b.r+2)*0.75)}px 'Barlow Condensed', sans-serif`;
+    ctx.textAlign = 'center';
+    const label = b.f.title.length > 18 ? b.f.title.slice(0,17)+'…' : b.f.title;
+    if (b.r >= 12) {
+      ctx.fillText(label, b.x, b.y + 4);
+    } else {
+      ctx.fillText(label, b.x, b.y - b.r - 6);
+    }
+    ctx.textAlign = 'left';
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+// Hit test
+function hitTest(mx, my) {
+  let best = null, bestDist = Infinity;
+  FILMS.forEach(f => {
+    const score = getScore(f);
+    const x = dateToX(f.date, W, PAD_L, PAD_R);
+    const y = scoreToY(score, H, PAD_T, PAD_B);
+    const r = owToR(f.ow);
+    const dist = Math.hypot(mx - x, my - y);
+    if (dist <= r + 4 && dist < bestDist) { best = f; bestDist = dist; }
+  });
+  return best;
+}
+
+canvas.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (W / rect.width);
+  const my = (e.clientY - rect.top) * (H / rect.height);
+  const film = hitTest(mx, my);
+  hoveredFilm = film;
+  draw();
+
+  const tip = document.getElementById('tooltip');
+  if (film) {
+    const maxScore = Math.max(...PERSONAS.map(p => film.scores[p]));
+    const scoresHTML = PERSONAS.map(p => {
+      const s = film.scores[p];
+      const pct = (s / 8.5 * 100).toFixed(0);
+      const col = P_COLORS[p];
+      const isBest = s === maxScore;
+      return `<div class="tt-row">
+        <span class="tt-persona" style="color:${isBest ? col : ''};font-weight:${isBest?'700':'400'}">${P_SHORT[p]}</span>
+        <div class="tt-bar-track"><div class="tt-bar-fill" style="width:${pct}%;background:${col};opacity:${isBest?1:0.45}"></div></div>
+        <span class="tt-score-val" style="color:${isBest ? col : ''}">${s.toFixed(2)}</span>
+      </div>`;
+    }).join('');
+    tip.innerHTML = `
+      <div class="tt-date">${film.month}</div>
+      <div class="tt-title">${film.title}</div>
+      <div class="tt-ow">Opening Weekend: <strong>$${(film.ow/1e6).toFixed(0)}M projected</strong></div>
+      <div class="tt-divider"></div>
+      <div class="tt-scores">${scoresHTML}</div>`;
+    tip.style.display = 'block';
+    let tx = e.clientX + 18, ty = e.clientY - 80;
+    if (tx + 265 > window.innerWidth) tx = e.clientX - 275;
+    if (ty < 10) ty = e.clientY + 10;
+    tip.style.left = tx + 'px';
+    tip.style.top = ty + 'px';
+  } else {
+    tip.style.display = 'none';
+  }
+});
+canvas.addEventListener('mouseleave', () => {
+  hoveredFilm = null;
+  draw();
+  document.getElementById('tooltip').style.display = 'none';
+});
+
+// Persona selector
+function setPersona(p) {
+  activePersona = activePersona === p ? null : p;
+  // Update button states
+  document.getElementById('btn-all').classList.toggle('active', !activePersona);
+  PERSONAS.forEach(pp => {
+    document.getElementById('btn-' + pp).classList.toggle('active', activePersona === pp);
+  });
+  // Update chart title
+  if (activePersona) {
+    document.getElementById('chart-title').textContent = `${activePersona} · Affinity to 2026 Titles`;
+    document.getElementById('chart-sub').textContent = 'Y-axis = affinity score for this persona · Bubble size = projected opening weekend';
+    document.getElementById('panel-label').textContent = `Top Titles for ${P_SHORT[activePersona]}`;
+    renderFilmList(activePersona);
+  } else {
+    document.getElementById('chart-title').textContent = 'All Toyota Personas · 2026 Release Calendar';
+    document.getElementById('chart-sub').textContent = 'Bubble size = projected opening weekend · Color = dominant persona · Y-axis = affinity score';
+    document.getElementById('panel-label').textContent = 'Top Films by Persona Match';
+    renderFilmList(null);
+  }
+  draw();
+}
+
+function renderFilmList(persona) {
+  const list = document.getElementById('film-list');
+  let films;
+  if (persona) {
+    films = [...FILMS].sort((a,b) => b.scores[persona] - a.scores[persona]).slice(0, 12);
+  } else {
+    // Top overall = highest avg + box office combo
+    films = [...FILMS].sort((a,b) => b.avg - a.avg).slice(0, 12);
+  }
+  const maxScore = Math.max(...films.map(f => persona ? f.scores[persona] : f.avg));
+  const col = persona ? P_COLORS[persona] : '#C9A84C';
+
+  list.innerHTML = films.map((f, i) => {
+    const score = persona ? f.scores[persona] : f.avg;
+    const pct = (score / maxScore * 100).toFixed(0);
+    const domCol = P_COLORS[f.top];
+    return `<div class="film-card" onmouseenter="highlightFilm('${f.title.replace(/'/g,"\\'")}')">
+      <div class="fc-rank">#${i+1} · ${f.month}</div>
+      <div class="fc-title">${f.title}</div>
+      <div class="fc-meta">
+        <span class="fc-score" style="color:${col}">${score.toFixed(2)}</span>
+        <span style="color:${col};font-family:'Barlow Condensed';font-size:10px;opacity:.6">INDEX</span>
+        <span class="fc-ow">$${(f.ow/1e6).toFixed(0)}M OW</span>
+        ${!persona ? `<span style="width:9px;height:9px;border-radius:50%;background:${domCol};flex-shrink:0;display:inline-block"></span>` : ''}
+        <span class="fc-date">${f.date.slice(5,10)}</span>
+      </div>
+      <div class="fc-bar-wrap">
+        <div class="fc-bar-track"><div class="fc-bar-fill" style="width:${pct}%;background:${col}"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function highlightFilm(title) {
+  hoveredFilm = FILMS.find(f => f.title === title) || null;
+  draw();
+}
+
+// Initial render
+renderFilmList(null);
+
+// Resize observer
+const ro = new ResizeObserver(() => resize());
+ro.observe(canvas.parentElement);
+resize();
+</script>
+</body>
+</html>
